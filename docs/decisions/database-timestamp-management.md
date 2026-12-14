@@ -1,44 +1,43 @@
 
-# ADR: Timestamp Management
+# ADR: Timestamp management
 
-- Status: Accepted
-- Decision: Use database server defaults and SQLAlchemy-managed updates.
+- **Status:** Accepted
+- **Decision owners:** Backend maintainers
+- **Scope:** `created_at` and `updated_at` fields on SQLAlchemy records
 
 ## Context
 
-Application records need creation and update timestamps.
-Timestamps should be timezone-aware and should have initial values
-even when records are inserted outside the ORM.
+Catalogs, products, catalog pages, quotations, and quotation lines inherit common timestamp fields. Initial timestamps should exist even if a row is inserted outside the normal Python object-construction path. Update timestamps should change when application code edits a row.
+
+The application currently uses synchronous SQLAlchemy sessions. PostgreSQL is the runtime database, while SQLite is used in portions of the test suite. The timestamps are operational metadata; they do not currently provide a complete audit history.
 
 ## Decision
 
-- created_at uses DateTime(timezone=True) and server_default=func.now().
-- updated_at uses DateTime(timezone=True), server_default=func.now(),
-  and onupdate=func.now().
+`TimestampMixin` declares timezone-aware `DateTime` columns. Both columns get a database `now()` server default at insert. SQLAlchemy supplies `onupdate=func.now()` for ORM-generated updates to `updated_at`. Services that need server-generated or computed values refresh the row where required.
 
-The database provides initial timestamp values.
-SQLAlchemy updates updated_at for ORM-generated UPDATE statements.
+## Alternatives and tradeoffs
 
-PostgreSQL now() represents the start of the current transaction.
-Multiple updates within one transaction may therefore have the same
-timestamp.
+- **Application-only timestamps:** Simple, but inserts from scripts or another writer can omit values or use inconsistent clocks.
+- **Database triggers for all updates:** Covers raw SQL writers, but adds database-specific behavior that must be migrated, tested, and understood alongside ORM behavior.
+- **Audit/event tables:** Preserve every prior change, but are a different requirement from “last changed at” and are not currently implemented.
 
-## Limitations
+The current mix of server defaults and ORM-managed updates gives reliable initial values with modest schema complexity. It does not claim to cover every possible writer.
 
-Raw SQL updates and manual changes made outside SQLAlchemy do not
-automatically update updated_at.
+## Consequences and limits
 
-A database trigger may be introduced later if all database writers
-must maintain updated_at consistently.
+- Timestamp columns are timezone-aware and inserts receive values from the database.
+- ORM update statements refresh `updated_at` through SQLAlchemy's column behavior.
+- Raw SQL, bulk updates, or an external database client can change a row without changing `updated_at`.
+- In PostgreSQL, `now()` denotes transaction start time; multiple updates in one transaction can share a timestamp.
+- Timestamps do not identify who changed a record and do not preserve old field values.
+- If sessions become asynchronous or writes move to workers using raw SQL, server-generated value refresh behavior must be reviewed.
 
-The application currently uses synchronous SQLAlchemy sessions.
-If asynchronous sessions are introduced, server-generated timestamp
-refresh behavior must be reviewed. In particular, consider eager
-defaults and explicit refreshes.
+## Implementation references
 
-## Consequences
+- `backend/app/db/base.py` — `TimestampMixin`.
+- `backend/app/db/session.py` — session factory and explicit service transaction policy.
+- `backend/app/services/` — commits and explicit refreshes after writes.
 
-- Timestamps are timezone-aware.
-- Inserts outside the ORM still receive initial timestamps.
-- ORM updates maintain updated_at automatically.
-- External database writers must manage updated_at themselves.
+## Revisit when
+
+Every writer must maintain `updated_at`, compliance needs a change history, or timestamp values become part of externally relied-on ordering/consistency guarantees. A trigger or audit mechanism should be a deliberate migration, not an incidental model change.
