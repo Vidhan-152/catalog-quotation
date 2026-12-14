@@ -1,0 +1,51 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# JavaScript / build output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Runtime data, uploaded documents, local databases, and model indexes
+backend/storage/
+*.sqlite
+*.sqlite3
+*.db
+
+# Catalog source material and derived, catalog-specific exports
+backend/catalog.pdf
+backend/catalog_data/
+backend/catalog_extraction/
+backend/extraction_report.txt
+
+# Catalog-specific regression cases contain product references and prices
+backend/tests/unit/test_livia_order.py
+
+# Tool and operating-system state
+.github/modernize/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local logs and temporary files
+*.log
+*.tmp

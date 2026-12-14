@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalog Quotation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved theme before first paint so there is no light/dark flash.
+      (function () {
+        try {
+          var t = JSON.parse(localStorage.getItem("cq:v1:theme") || "{}");
+          var m = t.mode === "dark" || t.mode === "system" ? t.mode : "light";
+          var a = ["indigo", "teal", "amber", "rose"].indexOf(t.accent) > -1 ? t.accent : "indigo";
+          var dark = m === "dark" || (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var r = document.documentElement;
+          r.dataset.mode = dark ? "dark" : "light";
+          r.dataset.accent = a;
+          r.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) { /* storage unavailable: CSS defaults apply */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

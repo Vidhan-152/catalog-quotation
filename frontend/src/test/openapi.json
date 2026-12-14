@@ -1,0 +1,2649 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Catalog Questions",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/catalogs": {
+   "get": {
+    "tags": [
+     "catalogs"
+    ],
+    "summary": "List Catalogs",
+    "operationId": "list_catalogs_catalogs_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CatalogOut"
+         },
+         "type": "array",
+         "title": "Response List Catalogs Catalogs Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "catalogs"
+    ],
+    "summary": "Upload Catalog",
+    "operationId": "upload_catalog_catalogs_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_catalog_catalogs_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalogs/{catalog_id}": {
+   "get": {
+    "tags": [
+     "catalogs"
+    ],
+    "summary": "Get Catalog",
+    "operationId": "get_catalog_catalogs__catalog_id__get",
+    "parameters": [
+     {
+      "name": "catalog_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Catalog Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalogs/{catalog_id}/products": {
+   "get": {
+    "tags": [
+     "catalogs"
+    ],
+    "summary": "List Products",
+    "operationId": "list_products_catalogs__catalog_id__products_get",
+    "parameters": [
+     {
+      "name": "catalog_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Catalog Id"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "needs_review",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Needs Review"
+      }
+     },
+     {
+      "name": "verified",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Verified"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ProductOut"
+         },
+         "title": "Response List Products Catalogs  Catalog Id  Products Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalogs/{catalog_id}/products/verify-clean": {
+   "post": {
+    "tags": [
+     "catalogs"
+    ],
+    "summary": "Approve Clean Products",
+    "operationId": "approve_clean_products_catalogs__catalog_id__products_verify_clean_post",
+    "parameters": [
+     {
+      "name": "catalog_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Catalog Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VerifyCleanOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/products/{product_id}": {
+   "get": {
+    "tags": [
+     "products"
+    ],
+    "summary": "Read Product",
+    "operationId": "read_product_products__product_id__get",
+    "parameters": [
+     {
+      "name": "product_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Product Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "products"
+    ],
+    "summary": "Edit Product",
+    "operationId": "edit_product_products__product_id__patch",
+    "parameters": [
+     {
+      "name": "product_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Product Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/products/{product_id}/verify": {
+   "post": {
+    "tags": [
+     "products"
+    ],
+    "summary": "Verify",
+    "operationId": "verify_products__product_id__verify_post",
+    "parameters": [
+     {
+      "name": "product_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Product Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalogs/{catalog_id}/index": {
+   "post": {
+    "tags": [
+     "search"
+    ],
+    "summary": "Index",
+    "description": "Rebuild the vectors for a catalog. Run it again after verifying more products.",
+    "operationId": "index_catalogs__catalog_id__index_post",
+    "parameters": [
+     {
+      "name": "catalog_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Catalog Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/IndexResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/search/products": {
+   "get": {
+    "tags": [
+     "search"
+    ],
+    "summary": "Find Products",
+    "operationId": "find_products_search_products_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 300,
+       "title": "Q"
+      }
+     },
+     {
+      "name": "top_k",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "maximum": 20,
+         "minimum": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Top K"
+      }
+     },
+     {
+      "name": "catalog_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Catalog Id"
+      }
+     },
+     {
+      "name": "manufacturer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Manufacturer"
+      }
+     },
+     {
+      "name": "min_score",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number",
+         "maximum": 1,
+         "minimum": 0
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Score"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ProductHit"
+         },
+         "title": "Response Find Products Search Products Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/search/pages": {
+   "get": {
+    "tags": [
+     "search"
+    ],
+    "summary": "Find Pages",
+    "operationId": "find_pages_search_pages_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 300,
+       "title": "Q"
+      }
+     },
+     {
+      "name": "top_k",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "maximum": 20,
+         "minimum": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Top K"
+      }
+     },
+     {
+      "name": "catalog_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Catalog Id"
+      }
+     },
+     {
+      "name": "min_score",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number",
+         "maximum": 1,
+         "minimum": 0
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Score"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/PageHit"
+         },
+         "title": "Response Find Pages Search Pages Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/parse": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "summary": "Parse",
+    "description": "Understand an order written in plain language. Does not match products or price anything.",
+    "operationId": "parse_orders_parse_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParseOrderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParsedOrder"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/match": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "summary": "Match",
+    "description": "Parse an order, then find verified products for each item. Nothing is chosen for the user\nunless a product code or every stated requirement matches exactly one product.",
+    "operationId": "match_orders_match_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParseOrderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MatchedOrder"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/quotations": {
+   "get": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "List All",
+    "operationId": "list_all_quotations_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/QuotationSummary"
+         },
+         "type": "array",
+         "title": "Response List All Quotations Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Create",
+    "description": "Make a draft quotation from products the user picked (see /orders/match).",
+    "operationId": "create_quotations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuotationCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/quotations/{quotation_id}": {
+   "get": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Read",
+    "operationId": "read_quotations__quotation_id__get",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Edit",
+    "operationId": "edit_quotations__quotation_id__patch",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuotationUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/quotations/{quotation_id}/lines": {
+   "post": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Add Line",
+    "operationId": "add_line_quotations__quotation_id__lines_post",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LineIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/quotations/{quotation_id}/lines/{line_id}": {
+   "patch": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Edit Line",
+    "operationId": "edit_line_quotations__quotation_id__lines__line_id__patch",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     },
+     {
+      "name": "line_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Line Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LineUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Remove Line",
+    "operationId": "remove_line_quotations__quotation_id__lines__line_id__delete",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     },
+     {
+      "name": "line_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Line Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/quotations/{quotation_id}/confirm": {
+   "post": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Confirm",
+    "operationId": "confirm_quotations__quotation_id__confirm_post",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuotationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/quotations/{quotation_id}/excel": {
+   "get": {
+    "tags": [
+     "quotations"
+    ],
+    "summary": "Download Excel",
+    "operationId": "download_excel_quotations__quotation_id__excel_get",
+    "parameters": [
+     {
+      "name": "quotation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Quotation Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Body_upload_catalog_catalogs_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     },
+     "manufacturer_name": {
+      "type": "string",
+      "title": "Manufacturer Name"
+     },
+     "catalog_name": {
+      "type": "string",
+      "title": "Catalog Name"
+     },
+     "version_label": {
+      "type": "string",
+      "title": "Version Label"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file",
+     "manufacturer_name",
+     "catalog_name",
+     "version_label"
+    ],
+    "title": "Body_upload_catalog_catalogs_post"
+   },
+   "Candidate": {
+    "properties": {
+     "product": {
+      "$ref": "#/components/schemas/ProductOut"
+     },
+     "manufacturer": {
+      "type": "string",
+      "title": "Manufacturer"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "match_type": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "semantic"
+      ],
+      "title": "Match Type"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reasons"
+     },
+     "mismatches": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Mismatches"
+     }
+    },
+    "type": "object",
+    "required": [
+     "product",
+     "manufacturer",
+     "score",
+     "match_type",
+     "reasons",
+     "mismatches"
+    ],
+    "title": "Candidate"
+   },
+   "CatalogDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "manufacturer_name": {
+      "type": "string",
+      "title": "Manufacturer Name"
+     },
+     "catalog_name": {
+      "type": "string",
+      "title": "Catalog Name"
+     },
+     "version_label": {
+      "type": "string",
+      "title": "Version Label"
+     },
+     "original_filename": {
+      "type": "string",
+      "title": "Original Filename"
+     },
+     "status": {
+      "$ref": "#/components/schemas/CatalogStatus"
+     },
+     "page_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Count"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "product_count": {
+      "type": "integer",
+      "title": "Product Count"
+     },
+     "needs_review_count": {
+      "type": "integer",
+      "title": "Needs Review Count"
+     },
+     "verified_count": {
+      "type": "integer",
+      "title": "Verified Count"
+     },
+     "unparsed_price_pages": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Unparsed Price Pages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "manufacturer_name",
+     "catalog_name",
+     "version_label",
+     "original_filename",
+     "status",
+     "page_count",
+     "error_message",
+     "product_count",
+     "needs_review_count",
+     "verified_count",
+     "unparsed_price_pages"
+    ],
+    "title": "CatalogDetail"
+   },
+   "CatalogOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "manufacturer_name": {
+      "type": "string",
+      "title": "Manufacturer Name"
+     },
+     "catalog_name": {
+      "type": "string",
+      "title": "Catalog Name"
+     },
+     "version_label": {
+      "type": "string",
+      "title": "Version Label"
+     },
+     "original_filename": {
+      "type": "string",
+      "title": "Original Filename"
+     },
+     "status": {
+      "$ref": "#/components/schemas/CatalogStatus"
+     },
+     "page_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Count"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "manufacturer_name",
+     "catalog_name",
+     "version_label",
+     "original_filename",
+     "status",
+     "page_count",
+     "error_message"
+    ],
+    "title": "CatalogOut"
+   },
+   "CatalogStatus": {
+    "type": "string",
+    "enum": [
+     "uploaded",
+     "processing",
+     "extracting",
+     "validating",
+     "indexed",
+     "failed"
+    ],
+    "title": "CatalogStatus"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "IndexResult": {
+    "properties": {
+     "products": {
+      "type": "integer",
+      "title": "Products"
+     },
+     "passages": {
+      "type": "integer",
+      "title": "Passages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "products",
+     "passages"
+    ],
+    "title": "IndexResult"
+   },
+   "ItemMatch": {
+    "properties": {
+     "item": {
+      "$ref": "#/components/schemas/ParsedOrderItem"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "single",
+       "choose",
+       "partial",
+       "none"
+      ],
+      "title": "Status"
+     },
+     "selected_product_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected Product Id"
+     },
+     "candidates": {
+      "items": {
+       "$ref": "#/components/schemas/Candidate"
+      },
+      "type": "array",
+      "title": "Candidates"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item",
+     "status",
+     "selected_product_id",
+     "candidates"
+    ],
+    "title": "ItemMatch"
+   },
+   "LineIn": {
+    "properties": {
+     "product_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Product Id"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Quantity"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 30
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "discount_percent": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Discount Percent",
+      "default": "0"
+     }
+    },
+    "type": "object",
+    "required": [
+     "product_id",
+     "quantity"
+    ],
+    "title": "LineIn"
+   },
+   "LineOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "line_no": {
+      "type": "integer",
+      "title": "Line No"
+     },
+     "product_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Id"
+     },
+     "reference": {
+      "type": "string",
+      "title": "Reference"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "manufacturer": {
+      "type": "string",
+      "title": "Manufacturer"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "source_page": {
+      "type": "integer",
+      "title": "Source Page"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "quantity": {
+      "type": "string",
+      "title": "Quantity"
+     },
+     "unit_price": {
+      "type": "string",
+      "title": "Unit Price"
+     },
+     "discount_percent": {
+      "type": "string",
+      "title": "Discount Percent"
+     },
+     "gst_rate": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gst Rate"
+     },
+     "taxable": {
+      "type": "string",
+      "title": "Taxable"
+     },
+     "cgst": {
+      "type": "string",
+      "title": "Cgst"
+     },
+     "sgst": {
+      "type": "string",
+      "title": "Sgst"
+     },
+     "igst": {
+      "type": "string",
+      "title": "Igst"
+     },
+     "total": {
+      "type": "string",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "line_no",
+     "product_id",
+     "reference",
+     "description",
+     "manufacturer",
+     "source",
+     "source_page",
+     "unit",
+     "quantity",
+     "unit_price",
+     "discount_percent",
+     "gst_rate",
+     "taxable",
+     "cgst",
+     "sgst",
+     "igst",
+     "total"
+    ],
+    "title": "LineOut"
+   },
+   "LineUpdate": {
+    "properties": {
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quantity"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 30
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "discount_percent": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Discount Percent"
+     },
+     "gst_rate": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gst Rate"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "LineUpdate",
+    "description": "Only these can be changed. Unit price comes from the catalog and is not editable here."
+   },
+   "MatchedOrder": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ItemMatch"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "questions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Questions"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "questions",
+     "warnings"
+    ],
+    "title": "MatchedOrder"
+   },
+   "PageHit": {
+    "properties": {
+     "catalog_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Catalog Id"
+     },
+     "page_number": {
+      "type": "integer",
+      "title": "Page Number"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "catalog_id",
+     "page_number",
+     "score",
+     "text"
+    ],
+    "title": "PageHit"
+   },
+   "ParseOrderIn": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "ParseOrderIn"
+   },
+   "ParsedOrder": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ParsedOrderItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "questions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Questions"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "questions",
+     "warnings"
+    ],
+    "title": "ParsedOrder"
+   },
+   "ParsedOrderItem": {
+    "properties": {
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quantity"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "manufacturer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Manufacturer"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "specs": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Specs"
+     },
+     "issues": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Issues"
+     }
+    },
+    "type": "object",
+    "required": [
+     "description",
+     "quantity",
+     "unit",
+     "manufacturer",
+     "reference",
+     "specs"
+    ],
+    "title": "ParsedOrderItem"
+   },
+   "ProductHit": {
+    "properties": {
+     "product": {
+      "$ref": "#/components/schemas/ProductOut"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "match_type": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "semantic"
+      ],
+      "title": "Match Type"
+     }
+    },
+    "type": "object",
+    "required": [
+     "product",
+     "score",
+     "match_type"
+    ],
+    "title": "ProductHit"
+   },
+   "ProductOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "catalog_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Catalog Id"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "family": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "full_name": {
+      "type": "string",
+      "title": "Full Name"
+     },
+     "specs": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Specs"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "mrp": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mrp"
+     },
+     "gst_rate": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gst Rate"
+     },
+     "source_page": {
+      "type": "integer",
+      "title": "Source Page"
+     },
+     "source_text": {
+      "type": "string",
+      "title": "Source Text"
+     },
+     "needs_review": {
+      "type": "boolean",
+      "title": "Needs Review"
+     },
+     "review_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Review Reason"
+     },
+     "verified": {
+      "type": "boolean",
+      "title": "Verified"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "catalog_id",
+     "reference",
+     "family",
+     "section",
+     "name",
+     "full_name",
+     "specs",
+     "unit",
+     "mrp",
+     "gst_rate",
+     "source_page",
+     "source_text",
+     "needs_review",
+     "review_reason",
+     "verified",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ProductOut"
+   },
+   "ProductUpdate": {
+    "properties": {
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "family": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "specs": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Specs"
+     },
+     "mrp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mrp"
+     },
+     "gst_rate": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gst Rate"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ProductUpdate",
+    "description": "Fields an admin may change.\n\nFields that are left out stay unchanged. A field sent as null is cleared.\nsource_text, source_page and catalog_id can never be edited."
+   },
+   "QuotationCreate": {
+    "properties": {
+     "customer_name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Customer Name"
+     },
+     "customer_address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Address"
+     },
+     "customer_gstin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Gstin"
+     },
+     "supply_type": {
+      "$ref": "#/components/schemas/SupplyType",
+      "default": "intra_state"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/LineIn"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Lines"
+     }
+    },
+    "type": "object",
+    "required": [
+     "customer_name",
+     "lines"
+    ],
+    "title": "QuotationCreate"
+   },
+   "QuotationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     },
+     "status": {
+      "$ref": "#/components/schemas/QuotationStatus"
+     },
+     "supply_type": {
+      "$ref": "#/components/schemas/SupplyType"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "customer_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Address"
+     },
+     "customer_gstin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Gstin"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "terms": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Terms"
+     },
+     "additional_charges": {
+      "type": "string",
+      "title": "Additional Charges"
+     },
+     "additional_charges_gst_rate": {
+      "type": "string",
+      "title": "Additional Charges Gst Rate"
+     },
+     "confirmed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confirmed At"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/LineOut"
+      },
+      "type": "array",
+      "title": "Lines"
+     },
+     "totals": {
+      "$ref": "#/components/schemas/TotalsOut"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "number",
+     "status",
+     "supply_type",
+     "customer_name",
+     "customer_address",
+     "customer_gstin",
+     "valid_until",
+     "terms",
+     "additional_charges",
+     "additional_charges_gst_rate",
+     "confirmed_at",
+     "created_at",
+     "lines",
+     "totals",
+     "warnings"
+    ],
+    "title": "QuotationOut"
+   },
+   "QuotationStatus": {
+    "type": "string",
+    "enum": [
+     "draft",
+     "confirmed"
+    ],
+    "title": "QuotationStatus"
+   },
+   "QuotationSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     },
+     "status": {
+      "$ref": "#/components/schemas/QuotationStatus"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "number",
+     "status",
+     "customer_name",
+     "created_at"
+    ],
+    "title": "QuotationSummary"
+   },
+   "QuotationUpdate": {
+    "properties": {
+     "customer_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Name"
+     },
+     "customer_address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Address"
+     },
+     "customer_gstin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Gstin"
+     },
+     "supply_type": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SupplyType"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "terms": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Terms"
+     },
+     "additional_charges": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Additional Charges"
+     },
+     "additional_charges_gst_rate": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Additional Charges Gst Rate"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "QuotationUpdate",
+    "description": "Fields left out stay unchanged."
+   },
+   "SupplyType": {
+    "type": "string",
+    "enum": [
+     "intra_state",
+     "inter_state"
+    ],
+    "title": "SupplyType"
+   },
+   "TotalsOut": {
+    "properties": {
+     "subtotal": {
+      "type": "string",
+      "title": "Subtotal"
+     },
+     "additional_charges": {
+      "type": "string",
+      "title": "Additional Charges"
+     },
+     "taxable_total": {
+      "type": "string",
+      "title": "Taxable Total"
+     },
+     "cgst": {
+      "type": "string",
+      "title": "Cgst"
+     },
+     "sgst": {
+      "type": "string",
+      "title": "Sgst"
+     },
+     "igst": {
+      "type": "string",
+      "title": "Igst"
+     },
+     "total_before_round_off": {
+      "type": "string",
+      "title": "Total Before Round Off"
+     },
+     "round_off": {
+      "type": "string",
+      "title": "Round Off"
+     },
+     "grand_total": {
+      "type": "string",
+      "title": "Grand Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "subtotal",
+     "additional_charges",
+     "taxable_total",
+     "cgst",
+     "sgst",
+     "igst",
+     "total_before_round_off",
+     "round_off",
+     "grand_total"
+    ],
+    "title": "TotalsOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VerifyCleanOut": {
+    "properties": {
+     "verified": {
+      "type": "integer",
+      "title": "Verified"
+     }
+    },
+    "type": "object",
+    "required": [
+     "verified"
+    ],
+    "title": "VerifyCleanOut"
+   }
+  }
+ }
+}
